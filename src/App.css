@@ -462,10 +462,11 @@ mark {
   margin-top: 36px;
   flex-wrap: wrap;
 }
-.actions a {
+#email {
   background: var(--blue);
   color: var(--bg);
 }
+.socials .btn,
 #copy {
   background: transparent;
   color: inherit;

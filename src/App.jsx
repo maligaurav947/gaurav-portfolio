@@ -234,9 +234,9 @@ function Contact() {
         </button>
       </div>
       <output>{feedback || email}</output>
-      <div className="actions">
-        <a href="https://github.com/maligaurav947">GitHub →</a>
-        {linkedin && <a href={linkedin}>LinkedIn →</a>}
+      <div className="actions socials">
+        <a className="btn" href="https://github.com/maligaurav947">GitHub →</a>
+        {linkedin && <a className="btn" href={linkedin}>LinkedIn →</a>}
       </div>
     </section>
   )
