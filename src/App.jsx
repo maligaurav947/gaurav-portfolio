@@ -53,7 +53,7 @@ function Navigation() {
         <div className="links">
           <a href="#work">Work</a>
           <a href="#about">About</a>
-          <a href="#process">Process</a>
+          <a href="#experience">Experience</a>
         </div>
         <a className="btn" href="#contact">
           Hire me{' '}
@@ -128,7 +128,7 @@ function Stat({ label, value, unit }) {
 function About() {
   return (
     <section className="wrap" id="about">
-      <small>01 / Shirpur · 2022</small>
+      <small>02 / Shirpur · 2022</small>
       <h2>
         My first audience
         <br />
@@ -167,43 +167,51 @@ function Skills() {
     </section>
   )
 }
-function Process() {
+const roles = [
+  [
+    'Aug 2023 — Present',
+    'Associate Software Engineer',
+    'Paramatrix Technologies',
+    'I led four developers, reviewed code and coordinated delivery. I also built navigation for CSC’s Investment Portal and Angular features for ConvX. Since August 2026, I’ve been working on site at CRISP.',
+  ],
+  [
+    'Apr — Jul 2023',
+    'Trainee Software Engineer',
+    'Paramatrix Technologies',
+    'I integrated REST APIs and fixed production issues across two live React Native apps.',
+  ],
+  [
+    'Jan — Apr 2023',
+    'Frontend Developer Intern',
+    'PHEONTECH',
+    'I built accessible React interfaces and tested responsive layouts across browsers.',
+  ],
+  [
+    'Feb 2022 — Jan 2023',
+    'Senior Technical Trainer',
+    'MKCL',
+    'I taught JavaScript, CSS and responsive design through hands-on projects in Shirpur.',
+  ],
+]
+function Experience() {
   return (
-    <section className="wrap" id="process">
-      <small>03 / Process · Paramatrix</small>
+    <section className="wrap" id="experience">
+      <small>03 / Career</small>
       <h2>
-        What teaching
-        <br />
-        <em>left me with.</em>
+        Experience<em>.</em>
       </h2>
-      <div className="cards">
-        <div>
-          <i>01</i>
-          <h3>Explain</h3>
-          <p>
-            When I led four developers, I worked through requirements with
-            management and broke the work into tasks each person could own.
-          </p>
-        </div>
-        <div>
-          <i>02</i>
-          <h3>Build</h3>
-          <p>
-            I built mobile navigation for the CSC Investment Portal and Angular
-            features for ConvX. Across projects, I used RTK Query caching and
-            pagination to avoid repeat requests.
-          </p>
-        </div>
-        <div>
-          <i>03</i>
-          <h3>Review</h3>
-          <p>
-            I used to guide students through their projects. At Paramatrix, I
-            review code, track delivery and help the team see how the pieces fit
-            together.
-          </p>
-        </div>
-      </div>
+      <ol>
+        {roles.map(([dates, title, company, summary]) => (
+          <li key={dates}>
+            <span>{dates}</span>
+            <div>
+              <h3>{title}</h3>
+              <em>{company}</em>
+              <p>{summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -221,9 +229,7 @@ function Contact() {
     <section className="wrap" id="contact">
       <small>04 / Mumbai region · India</small>
       <h2>
-        What’s your
-        <br />
-        <em>story?</em>
+        Let’s <em>talk.</em>
       </h2>
       <div className="actions">
         <a id="email" className="btn" href={'mailto:' + email}>
@@ -235,8 +241,14 @@ function Contact() {
       </div>
       <output>{feedback || email}</output>
       <div className="actions socials">
-        <a className="btn" href="https://github.com/maligaurav947">GitHub →</a>
-        {linkedin && <a className="btn" href={linkedin}>LinkedIn →</a>}
+        <a className="btn" href="https://github.com/maligaurav947">
+          GitHub →
+        </a>
+        {linkedin && (
+          <a className="btn" href={linkedin}>
+            LinkedIn →
+          </a>
+        )}
       </div>
     </section>
   )
@@ -248,10 +260,10 @@ export default function App() {
       <Navigation />
       <main>
         <Hero />
-        <About />
         <Work active={active} />
+        <About />
         <Skills />
-        <Process />
+        <Experience />
         <Contact />
       </main>
       <footer>

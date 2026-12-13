@@ -16,32 +16,29 @@ export default function useScroll() {
         h = stage.clientHeight,
         wide = w >= 760
       const t = reduced.matches
-        ? 1
+        ? 0
         : clamp(scrollY / ($('#home').offsetHeight - h))
-      const ease = 1 - (1 - t) ** 3,
-        initial = Math.min(w / 342, h / 498, 2.26),
-        final = Math.min(1, (h - 166) / 580, w / 470)
-      const scale = initial + (final - initial) * ease
-      const start =
-        Math.max(h * (wide ? 0.26 : 0.3), 92) + 290 * initial - h / 2
-      device.style.transform =
-        'translateY(' +
-        (start * (1 - ease) - ease * 6) +
-        'px) rotate(' +
-        -9 * (1 - ease) +
-        'deg) scale(' +
-        scale +
-        ')'
+      const ease = 1 - (1 - t) ** 3
+      const initial = wide
+        ? Math.min(w / 820, h / 810, 1.26)
+        : Math.min(w / 415, 1)
+      const final = Math.min(1, (h - 200) / 580, w / 470)
+      const x = wide ? Math.min(w * 0.235, 300) : 0
+      const intro = $('.intro')
+      const y = wide
+        ? 37
+        : intro.offsetTop + intro.offsetHeight + 42 + initial * 290 - h / 2
+      device.style.transform = `translate(${x * (1 - ease)}px,${y * (1 - ease)}px) rotate(${(wide ? 9 : -8) * (1 - ease)}deg) scale(${initial + (final - initial) * ease})`
       const vars = stage.style
-      vars.setProperty('--story', reduced.matches ? 0 : clamp((t - 0.17) * 2))
-      vars.setProperty('--fade', 1 - clamp(t * 2.7))
-      vars.setProperty('--end', clamp((t - 0.68) * 4))
-      vars.setProperty('--show', clamp((t - 0.08) * 3))
+      vars.setProperty('--fade', 1 - clamp(t * 4))
+      vars.setProperty('--story', clamp((t - 0.18) * 1.45))
+      vars.setProperty('--end', clamp((t - 0.75) * 5))
+      vars.setProperty('--show', clamp((t - 0.28) * 4))
       vars.setProperty(
         '--spread',
         Math.min(w * 0.413, h * 0.36, 320) * ease + 'px',
       )
-      $('.hint').style.visibility = t > 0.38 ? 'hidden' : 'visible'
+      intro.inert = t >= 0.25
       $('#progress').style.transform =
         'scaleX(' + clamp(scrollY / (root.scrollHeight - innerHeight)) + ')'
       $('.pin').style.setProperty(
@@ -68,8 +65,11 @@ export default function useScroll() {
     addEventListener('resize', update)
     reduced.addEventListener('change', update)
     document.fonts.addEventListener('loadingdone', update)
+    const observer = new ResizeObserver(update)
+    observer.observe($('.intro'))
     update()
     return () => {
+      observer.disconnect()
       cancelAnimationFrame(queued)
       removeEventListener('scroll', update)
       removeEventListener('resize', update)

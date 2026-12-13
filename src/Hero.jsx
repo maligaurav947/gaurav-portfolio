@@ -53,26 +53,6 @@ const tiles = [
     </>,
   ],
   [
-    'Maps',
-    '#80f0ce',
-    <>
-      <path d="M2 9l10-5 12 5 10-5v23l-10 5-12-5-10 5z" fill="#096754" />
-      <path d="M12 4v23m12-18v23" stroke="#80f0ce" strokeWidth="2" />
-    </>,
-  ],
-  [
-    'Beats',
-    '#ffbad6',
-    <>
-      <path
-        stroke="#70214a"
-        strokeWidth="4"
-        strokeLinecap="round"
-        d="M4 15v6m7-11v16m7-22v28m7-21v14m7-10v6"
-      />
-    </>,
-  ],
-  [
     'Mail',
     '#fff',
     <>
@@ -133,64 +113,136 @@ export function Status() {
     </div>
   )
 }
+// The ridges are drawn in screen coordinates, with a separate foreground treeline.
+function Wallpaper() {
+  return (
+    <svg className="waves" viewBox="0 0 258 558">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stopColor="#153ee6" />
+          <stop offset=".29" stopColor="#829dff" />
+          <stop offset=".44" stopColor="#ffb59b" />
+          <stop offset=".52" stopColor="#ffe0ae" />
+        </linearGradient>
+        <linearGradient id="hills" x2="0" y2="1">
+          <stop stopColor="#283890" />
+          <stop offset="1" stopColor="#090f30" />
+        </linearGradient>
+        <path
+          id="pine"
+          d="M0 0l-4 12 2-1-5 11 3-1-6 13 9-2v8h2v-8l9 2-6-13 3 1-5-11 2 1Z"
+        />
+      </defs>
+      <path fill="url(#sky)" d="M0 0H258V558H0Z" />
+      <circle fill="#fffbd7" cx="171" cy="236" r="38" />
+      <g fill="none" stroke="#283261" strokeLinecap="round">
+        <path d="M43 204q5-1 8 3 1-6 8-7m6-11q4 0 6 3 2-5 6-5m1 18q4 0 6 3 2-5 6-5" />
+      </g>
+      <path
+        fill="#a68ab1"
+        d="M0 225l32 6 21 17 23-5 25 13 16-3 25 13 40-11 26 4 50-27V560H0Z"
+      />
+      <path
+        fill="#646dc3"
+        d="M0 213l22 9 12 17 23 5 24 26 18-4 30 17 33 6 32-24 22-3 42-28V560H0Z"
+      />
+      <path
+        fill="#384eb5"
+        d="M0 315l35-32 38 6 35 22 63-31 18 3 26-18 14-3 29-32V560H0Z"
+      />
+      <path
+        fill="url(#hills)"
+        d="M0 251l36 21 25 21 27 7 32 23 46 13 52-35 40-9V560H0Z"
+      />
+      <path fill="#0c1647" d="M0 382Q170 341 258 276V560H0Z" />
+      <g fill="#080e2b">
+        {Array.from({ length: 60 }, (_, i) => {
+          const x = i * 4.5,
+            scale =
+              0.3 + (1 + Math.sin(i * 33)) * 0.42 + Math.abs(x - 130) / 210
+          return (
+            <use
+              key={i}
+              href="#pine"
+              transform={`translate(${x} ${405 - x * 0.28 - scale * 32}) scale(${scale})`}
+            />
+          )
+        })}
+      </g>
+      <path fill="#080e2b" d="M0 402L258 330V558H0Z" />
+    </svg>
+  )
+}
 export default function Hero() {
   return (
     <section id="home">
       <div className="stage">
-        <svg className="outline" aria-hidden="true" viewBox="0 0 1000 165">
-          <text x="10" y="135" textLength="975" lengthAdjust="spacingAndGlyphs">
-            GAURAV MALI
-          </text>
-        </svg>
+        <div className="orbit" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="intro">
+          <small>
+            <svg
+              viewBox="0 0 24 24"
+              width="17"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Mumbai, India
+          </small>
+          <h1>
+            Gaurav{' '}
+            <em>
+              Mali<span>.</span>
+              <svg viewBox="0 0 230 22" aria-hidden="true">
+                <path
+                  d="M3 18Q92 -4 226 9Q132 7 70 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </em>
+          </h1>
+          <p className="compactIntro">
+            Software engineer. I cut a classroom app’s load time from 60 seconds
+            to 20.
+          </p>
+          <p className="fullIntro">
+            Software engineer building mobile apps and web platforms with React
+            Native, TypeScript and Angular.
+          </p>
+          <div className="heroLinks">
+            <a className="btn" href="#work">
+              View work ↓
+            </a>
+            <a href="#about">My story →</a>
+          </div>
+        </div>
         {tiles.slice(0, 4).map((tile, i) => (
           <Icon key={tile[0]} tile={tile} position={positions[i]} />
         ))}
         <div className="phone" id="device" aria-hidden="true">
           <div className="glass">
             <Status />
-            <svg
-              className="waves"
-              viewBox="0 0 258 558"
-              preserveAspectRatio="none"
-            >
-              <defs>
-                <linearGradient id="wave" x2=".7" y2=".8">
-                  <stop stopColor="#9dadff" />
-                  <stop offset=".45" stopColor="#374aff" />
-                  <stop offset="1" stopColor="#070c91" />
-                </linearGradient>
-              </defs>
-              <g
-                id="ribbons"
-                fill="url(#wave)"
-                stroke="#d0e0ff"
-                strokeOpacity=".18"
-                strokeWidth=".7"
-              >
-                {Array.from({ length: 15 }, (_, i) => (
-                  <path
-                    key={i}
-                    transform={`translate(0 ${i * 11})`}
-                    d="M-20 330C120 200 190 340 280 35V600H-20Z"
-                  />
-                ))}
-              </g>
-            </svg>
-            <div className="identity">
-              <b>
-                Gaurav
+            <Wallpaper />
+            <div className="clock">09:41</div>
+            <div className="moment">
+              <Icon tile={tiles[0]} />
+              <div>
+                <b>DROANA</b>
+                <span>now</span>
                 <br />
-                Mali<span className="star">✳</span>
-              </b>
-              Software Engineer · Web & Mobile
-            </div>
-            <div className="icons">
-              {tiles.slice(0, 6).map((tile) => (
-                <div key={tile[0]}>
-                  <Icon tile={tile} />
-                  {tile[0]}
-                </div>
-              ))}
+                40 seconds saved per load
+              </div>
             </div>
             <div className="memories">
               {[
@@ -209,16 +261,18 @@ export default function Hero() {
               ))}
             </div>
             <div className="dock">
-              {tiles.slice(6).map((tile) => (
+              {tiles.slice(4).map((tile) => (
                 <Icon key={tile[0]} tile={tile} />
               ))}
             </div>
           </div>
         </div>
-        <h1>
-          Gaurav Mali<span>Software Engineer · Web & Mobile</span>
-        </h1>
-        <div className="hint">Scroll through my story ↓</div>
+
+        <div className="ending">
+          From teaching JavaScript
+          <br />
+          to building classroom software.
+        </div>
       </div>
     </section>
   )

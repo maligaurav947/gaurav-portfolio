@@ -1,3 +1,17 @@
+@font-face {
+  font-family: 'Instrument Sans';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
+    format('woff2');
+}
 /* Palette and typography */
 :root {
   --bg: #e6ece4;

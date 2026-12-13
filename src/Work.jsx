@@ -87,9 +87,9 @@ const previews = [
 export default function Work({ active }) {
   return (
     <section className="wrap" id="work">
-      <small>02 / Paramatrix · Illustrated previews</small>
+      <small>01 / Paramatrix · Illustrated previews</small>
       <h2>
-        What I built next<em>.</em>
+        Selected work<em>.</em>
       </h2>
       <div className="story">
         <div className="pin" aria-hidden="true">

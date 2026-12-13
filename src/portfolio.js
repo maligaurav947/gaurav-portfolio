@@ -7,10 +7,10 @@ export const stats = [
 ]
 export const projects = [
   {
-    category: '01 / Back in the classroom',
+    category: '01 / Education',
     name: 'DROANA',
     description:
-      'This time I was on the other side of the screen. I built classroom sessions, question selection and progress tracking. A one-minute wait to load the app came down to 20 seconds.',
+      'I cut load time from a minute to 20 seconds. I also built the screens teachers use to run sessions, choose questions and track progress.',
     tech: ['React Native', 'TypeScript', 'Redux Toolkit'],
     result: '60s → 20s load time',
     notes:
@@ -20,7 +20,7 @@ export const projects = [
     category: '02 / From one app to three',
     name: 'Shared components',
     description:
-      'A button is a small decision until three teams have to make it. I built a common library for buttons, forms, dialogs and notifications at Paramatrix.',
+      'I built a library of buttons, inputs, dialogs and notifications so developers at Paramatrix could reuse the same interactions across products.',
     tech: ['UI components', 'Loading states', 'Notifications'],
     result: 'Adopted across 3 products',
     notes:
