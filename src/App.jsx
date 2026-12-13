@@ -1,34 +1,66 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Hero from './Hero'
 import Work from './Work'
 import useScroll from './useScroll'
 import { stats, email, linkedin } from './portfolio'
 import './App.css'
 
+const links = [
+  ['work', 'Work'],
+  ['about', 'About'],
+  ['experience', 'Experience'],
+]
+function subscribeTheme(change) {
+  const query = matchMedia('(prefers-color-scheme:dark)')
+  query.addEventListener('change', change)
+  window.addEventListener('storage', change)
+  return () => {
+    query.removeEventListener('change', change)
+    window.removeEventListener('storage', change)
+  }
+}
+function readTheme() {
+  try {
+    const value = localStorage.getItem('theme')
+    if (value) return value === 'dark'
+  } catch {
+    /* Optional preference */
+  }
+  return matchMedia('(prefers-color-scheme:dark)').matches
+}
+
 function Navigation() {
-  const [choice, setChoice] = useState(() => {
-    try {
-      return localStorage.getItem('theme')
-    } catch {
-      return null
-    }
-  })
-  const [system, setSystem] = useState(
-    () => matchMedia('(prefers-color-scheme:dark)').matches,
-  )
-  const dark = choice ? choice === 'dark' : system
-  useEffect(() => {
-    const media = matchMedia('(prefers-color-scheme:dark)')
-    const change = () => setSystem(media.matches)
-    media.addEventListener('change', change)
-    return () => media.removeEventListener('change', change)
-  }, [])
+  const menu = useRef(null)
+  const [choice, setChoice] = useState(null)
+  const system = useSyncExternalStore(subscribeTheme, readTheme, () => false)
+  const dark = choice ?? system
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
+    document.querySelector('meta[name=theme-color]').content = dark
+      ? '#0e1511'
+      : '#e6ece4'
   }, [dark])
+  useEffect(() => {
+    function close(event) {
+      if (!menu.current.open) return
+      if (event.key === 'Escape') {
+        menu.current.open = false
+        menu.current.querySelector('summary').focus()
+      } else if (!event.key && !menu.current.contains(event.target))
+        menu.current.open = false
+    }
+    document.addEventListener('keydown', close)
+    document.addEventListener('click', close)
+    document.addEventListener('focusin', close)
+    return () => {
+      document.removeEventListener('keydown', close)
+      document.removeEventListener('click', close)
+      document.removeEventListener('focusin', close)
+    }
+  }, [])
   function toggle() {
     const next = dark ? 'light' : 'dark'
-    setChoice(next)
+    setChoice(!dark)
     try {
       localStorage.setItem('theme', next)
     } catch {
@@ -37,6 +69,9 @@ function Navigation() {
   }
   return (
     <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <div id="progress"></div>
       <nav aria-label="Main">
         <a className="brand" href="#home">
@@ -51,10 +86,41 @@ function Navigation() {
           Gaurav Mali
         </a>
         <div className="links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
+          {links.map(([id, label]) => (
+            <a key={id} href={'#' + id}>
+              {label}
+            </a>
+          ))}
         </div>
+        <details className="mobileMenu" ref={menu}>
+          <summary aria-label="Sections">
+            <svg
+              width="20"
+              viewBox="0 0 20 20"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M2 5h16M2 10h16M2 15h16" />
+            </svg>
+          </summary>
+          <div>
+            {links.map(([id, label]) => (
+              <a
+                key={id}
+                href={'#' + id}
+                onClick={() => {
+                  menu.current.open = false
+                }}
+              >
+                {label}
+              </a>
+            ))}
+            <a href="./gaurav-mali.pdf" download>
+              Download résumé
+            </a>
+          </div>
+        </details>
         <a className="btn" href="#contact">
           Hire me{' '}
           <svg
@@ -69,6 +135,7 @@ function Navigation() {
           </svg>
         </a>
         <button
+          type="button"
           id="theme"
           aria-pressed={dark}
           onClick={toggle}
@@ -93,8 +160,9 @@ function Navigation() {
 }
 function Stat({ label, value, unit }) {
   const ref = useRef(null)
-  const [number, setNumber] = useState(0)
+  const [number, setNumber] = useState(value)
   useEffect(() => {
+    if (!window.IntersectionObserver) return
     let id
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
@@ -117,7 +185,11 @@ function Stat({ label, value, unit }) {
   }, [value])
   return (
     <div ref={ref}>
-      <strong>
+      <span className="sr">
+        {value}
+        {unit}{' '}
+      </span>
+      <strong aria-hidden="true">
         {number}
         {unit}
       </strong>
@@ -153,9 +225,27 @@ function About() {
   )
 }
 function Skills() {
+  const [paused, setPaused] = useState(false)
+  const strip = useRef(null)
+  useEffect(() => {
+    if (!window.IntersectionObserver) return
+    const node = strip.current
+    const observer = new IntersectionObserver(([entry]) => {
+      node.style.animationPlayState = entry.isIntersecting ? '' : 'paused'
+    })
+    observer.observe(node.parentElement)
+    return () => observer.disconnect()
+  }, [])
   return (
     <section className="skills" aria-label="Skills">
-      <div className="strip">
+      <button
+        type="button"
+        className="motion"
+        onClick={() => setPaused(!paused)}
+      >
+        {paused ? 'Play skills' : 'Pause skills'}
+      </button>
+      <div ref={strip} className={paused ? 'strip paused' : 'strip'}>
         {[0, 1].map((i) => (
           <span key={i} aria-hidden={i === 1}>
             React Native <em>TypeScript</em> Angular <em>React</em> Redux
@@ -200,6 +290,9 @@ function Experience() {
       <h2>
         Experience<em>.</em>
       </h2>
+      <a className="download btn" href="./gaurav-mali.pdf" download>
+        Download résumé (PDF) ↓
+      </a>
       <ol>
         {roles.map(([dates, title, company, summary]) => (
           <li key={dates}>
@@ -222,7 +315,7 @@ function Contact() {
       await navigator.clipboard.writeText(email)
       setFeedback('Email copied')
     } catch {
-      setFeedback(email)
+      setFeedback('Copy unavailable. Select the address below.')
     }
   }
   return (
@@ -235,17 +328,22 @@ function Contact() {
         <a id="email" className="btn" href={'mailto:' + email}>
           Email me →
         </a>
-        <button className="btn" id="copy" onClick={copy}>
+        <button type="button" className="btn" id="copy" onClick={copy}>
           Copy email
         </button>
       </div>
-      <output>{feedback || email}</output>
+      <output aria-live="polite">{feedback}</output>
+      <div className="address">{email}</div>
       <div className="actions socials">
-        <a className="btn" href="https://github.com/maligaurav947">
+        <a
+          className="btn"
+          href="https://github.com/maligaurav947"
+          rel="noreferrer"
+        >
           GitHub →
         </a>
         {linkedin && (
-          <a className="btn" href={linkedin}>
+          <a className="btn" href={linkedin} rel="noreferrer">
             LinkedIn →
           </a>
         )}
@@ -255,10 +353,18 @@ function Contact() {
 }
 export default function App() {
   const active = useScroll()
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      'no-dialog',
+      !window.HTMLDialogElement?.prototype.showModal,
+    )
+    document.documentElement.classList.add('ready')
+    return () => document.documentElement.classList.remove('ready')
+  }, [])
   return (
     <>
       <Navigation />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Work active={active} />
         <About />

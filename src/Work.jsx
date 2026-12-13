@@ -15,14 +15,26 @@ function Project({ project, active }) {
         ))}
       </div>
       <mark>{result}</mark>
-      <button className="notes" onClick={() => dialog.current.showModal()}>
+      <button
+        type="button"
+        className="notes"
+        aria-label={`Project notes for ${name}`}
+        aria-haspopup="dialog"
+        onClick={() => dialog.current.showModal()}
+      >
         Project notes →
       </button>
+      <details className="staticNotes">
+        <summary>Project notes</summary>
+        <p>{notes}</p>
+      </details>
       <dialog ref={dialog} aria-label={name + ' project notes'}>
         <h3>{name}</h3>
         <p>{notes}</p>
         <form method="dialog">
-          <button className="btn">Close</button>
+          <button type="submit" className="btn">
+            Close
+          </button>
         </form>
       </dialog>
     </article>
@@ -47,7 +59,7 @@ const previews = [
   <>
     <div className="swatches">
       {['#334aff', '#cdf564', '#ffa67f', '#cabbff'].map((color) => (
-        <i key={color} style={{ background: color }} />
+        <i key={color} style={{ '--swatch': color }} />
       ))}
     </div>
     <h4>Buttons</h4>
@@ -66,7 +78,7 @@ const previews = [
       Operations overview<h4>Weekly reports</h4>
       <div className="plot">
         {[29, 56, 47, 72, 62, 90, 100].map((n) => (
-          <i key={n} style={{ height: n + '%' }} />
+          <i key={n} style={{ '--bar': n + '%' }} />
         ))}
       </div>
       <div className="sceneNav">

@@ -1,12 +1,10 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { headers } from './scripts/policy.mjs'
 
-// https://vite.dev/config/
 export default defineConfig({
-  base: "./",
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
+  base: './',
+  appType: 'mpa',
+  preview: { headers },
   plugins: [react()],
 })
