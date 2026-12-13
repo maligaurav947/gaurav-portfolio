@@ -1,6 +1,6 @@
 # Deploying Gaurav Mali’s portfolio
 
-No site was published. The repository has no provider manifest, deployment workflow, confirmed origin or CNAME. A GitHub repository alone does not establish a GitHub Pages site. The app is a static React page with fragment links. It needs no application server or credentials.
+Select GitHub Actions under Settings → Pages → Build and deployment → Source. The workflow in `.github/workflows/deploy.yml` builds and publishes `dist` on pushes to `master`. To deploy manually, run Deploy portfolio to GitHub Pages from Actions on `master`. Update SITE_URL in the workflow if the domain changes.
 
 ## Build a release
 
