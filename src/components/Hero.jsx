@@ -1,3 +1,5 @@
+import Phone from './Phone'
+import useHeroMotion from '../hooks/useHeroMotion'
 const tiles = [
   [
     'DROANA',
@@ -103,16 +105,6 @@ function Icon({ tile, position }) {
     </i>
   )
 }
-export function Status() {
-  return (
-    <div className="status">
-      9:41
-      <svg width="47" height="12" fill="currentColor" viewBox="0 0 47 12">
-        <path d="M0 10V7h2v3zm4 0V5h2v5zm4 0V3h2v7zm4 0V1h2v9zm5-5q6-6 12 0l-6 6zM32 2h13v8H32zm14 2h1v4h-1z" />
-      </svg>
-    </div>
-  )
-}
 // The ridges are drawn in screen coordinates, with a separate foreground treeline.
 function Wallpaper() {
   return (
@@ -174,15 +166,16 @@ function Wallpaper() {
   )
 }
 export default function Hero() {
+  const { home, stage, intro, links, device } = useHeroMotion()
   return (
-    <section id="home">
-      <div className="stage">
+    <section id="home" ref={home}>
+      <div className="stage" ref={stage}>
         <div className="orbit" aria-hidden="true">
           <i />
           <i />
           <i />
         </div>
-        <div className="intro">
+        <div className="intro" ref={intro}>
           <small>
             <svg
               viewBox="0 0 24 24"
@@ -220,7 +213,7 @@ export default function Hero() {
             Software engineer building mobile apps and web platforms with React
             Native, TypeScript and Angular.
           </p>
-          <div className="heroLinks">
+          <div className="heroLinks" ref={links}>
             <a className="btn" href="#work">
               View work ↓
             </a>
@@ -230,44 +223,40 @@ export default function Hero() {
         {tiles.slice(0, 4).map((tile, i) => (
           <Icon key={tile[0]} tile={tile} position={positions[i]} />
         ))}
-        <div className="phone" id="device" aria-hidden="true">
-          <div className="glass">
-            <Status />
-            <Wallpaper />
-            <div className="clock">09:41</div>
-            <div className="moment">
-              <Icon tile={tiles[0]} />
-              <div>
-                <b>DROANA</b>
-                <span>now</span>
-                <br />
-                40 seconds saved per load
-              </div>
-            </div>
-            <div className="memories">
-              {[
-                ['2022', 'Shirpur', 'I taught JavaScript.'],
-                ['2023', 'Navi Mumbai', 'I worked on two live apps.'],
-                ['2026', 'CRISP', 'I build reporting tools.'],
-              ].map(([year, place, line], i) => (
-                <div key={year} style={{ '--step': i }}>
-                  <time>{year}</time>
-                  <span>
-                    {place}
-                    <br />
-                    <b>{line}</b>
-                  </span>
-                </div>
-              ))}
-            </div>
-            <div className="dock">
-              {tiles.slice(4).map((tile) => (
-                <Icon key={tile[0]} tile={tile} />
-              ))}
+        <Phone id="device" ref={device}>
+          <Wallpaper />
+          <div className="clock">09:41</div>
+          <div className="moment">
+            <Icon tile={tiles[0]} />
+            <div>
+              <b>DROANA</b>
+              <span>now</span>
+              <br />
+              40 seconds saved per load
             </div>
           </div>
-        </div>
-
+          <div className="memories">
+            {[
+              ['2022', 'Shirpur', 'I taught JavaScript.'],
+              ['2023', 'Navi Mumbai', 'I worked on two live apps.'],
+              ['2026', 'CRISP', 'I build reporting tools.'],
+            ].map(([year, place, line], i) => (
+              <div key={year} style={{ '--step': i }}>
+                <time>{year}</time>
+                <span>
+                  {place}
+                  <br />
+                  <b>{line}</b>
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="dock">
+            {tiles.slice(4).map((tile) => (
+              <Icon key={tile[0]} tile={tile} />
+            ))}
+          </div>
+        </Phone>
         <div className="ending">
           From teaching JavaScript
           <br />

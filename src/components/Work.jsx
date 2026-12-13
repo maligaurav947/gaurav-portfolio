@@ -1,11 +1,12 @@
+import Phone from './Phone'
+import useProjectScroll from '../hooks/useProjectScroll'
 import { useRef } from 'react'
-import { Status } from './Hero'
-import { projects } from './portfolio'
-function Project({ project, active }) {
+import { projects } from '../portfolio'
+function Project({ project, active, ref }) {
   const dialog = useRef(null)
   const { category, name, description, tech, result, notes } = project
   return (
-    <article className={active ? 'active' : ''}>
+    <article ref={ref} className={active ? 'active' : ''}>
       <small>{category}</small>
       <h3>{name}</h3>
       <p>{description}</p>
@@ -96,7 +97,9 @@ const previews = [
     ))}
   </>,
 ]
-export default function Work({ active }) {
+
+export default function Work() {
+  const { pin, items, active } = useProjectScroll()
   return (
     <section className="wrap" id="work">
       <small>01 / Paramatrix · Illustrated previews</small>
@@ -104,30 +107,28 @@ export default function Work({ active }) {
         Selected work<em>.</em>
       </h2>
       <div className="story">
-        <div className="pin" aria-hidden="true">
-          <div className="phone">
-            <div className="glass">
-              <Status />
-              {projects.map(({ name }, i) => (
-                <div
-                  key={name}
-                  className={
-                    'screen scene' + i + (active === i ? ' active' : '')
-                  }
-                >
-                  <div className="sceneNav">
-                    ● 0{i + 1} / 03 <span>•••</span>
-                  </div>
-                  <b>{name}</b>
-                  {previews[i]}
+        <div className="pin" ref={pin} aria-hidden="true">
+          <Phone>
+            {projects.map(({ name }, i) => (
+              <div
+                key={name}
+                className={'screen scene' + i + (active === i ? ' active' : '')}
+              >
+                <div className="sceneNav">
+                  ● 0{i + 1} / 03 <span>•••</span>
                 </div>
-              ))}
-            </div>
-          </div>
+                <b>{name}</b>
+                {previews[i]}
+              </div>
+            ))}
+          </Phone>
         </div>
         <div>
           {projects.map((project, i) => (
             <Project
+              ref={(node) => {
+                items.current[i] = node
+              }}
               key={project.name}
               project={project}
               active={active === i}

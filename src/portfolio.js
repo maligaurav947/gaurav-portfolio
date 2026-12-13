@@ -37,3 +37,30 @@ export const projects = [
       'I developed the .NET and SQL integrations behind the reports and improved the website’s GTmetrix performance grade from C to A. I started this on-site assignment in August 2026.',
   },
 ]
+
+export const roles = [
+  [
+    'Aug 2023 — Present',
+    'Associate Software Engineer',
+    'Paramatrix Technologies',
+    'I led four developers, reviewed code and coordinated delivery. I also built navigation for CSC’s Investment Portal and Angular features for ConvX. Since August 2026, I’ve been working on site at CRISP.',
+  ],
+  [
+    'Apr — Jul 2023',
+    'Trainee Software Engineer',
+    'Paramatrix Technologies',
+    'I integrated REST APIs and fixed production issues across two live React Native apps.',
+  ],
+  [
+    'Jan — Apr 2023',
+    'Frontend Developer Intern',
+    'PHEONTECH',
+    'I built accessible React interfaces and tested responsive layouts across browsers.',
+  ],
+  [
+    'Feb 2022 — Jan 2023',
+    'Senior Technical Trainer',
+    'MKCL',
+    'I taught JavaScript, CSS and responsive design through hands-on projects in Shirpur.',
+  ],
+]
