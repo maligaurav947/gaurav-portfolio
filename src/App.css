@@ -363,12 +363,17 @@ mark {
   margin-top: 36px;
   flex-wrap: wrap;
 }
-#email {
+.emailPill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 28px;
+  border-radius: 40px;
+  padding: 4px;
   background: var(--blue);
   color: var(--bg);
 }
-.socials .btn,
-#copy {
+.socials .btn {
   background: transparent;
   color: inherit;
   border: 1px solid var(--line);
@@ -995,8 +1000,7 @@ nav {
   color: var(--ink);
   background: transparent;
 }
-.socials .btn,
-#copy {
+.socials .btn {
   border-color: var(--control-border);
 }
 .btn,
@@ -1028,7 +1032,7 @@ button {
 }
 @media (hover: hover) {
   a:not(.btn):hover,
-  button:not(.btn, #theme):hover {
+  button:not(.btn, #theme, #copy):hover {
     color: var(--blue);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -1042,7 +1046,38 @@ button {
 button:active {
   transform: scale(0.97);
 }
-.address {
+#copy {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  flex-shrink: 0;
+  color: inherit;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+#copy:hover {
+  color: var(--blue);
+  background: var(--bg);
+}
+#email:hover {
+  color: inherit;
+}
+#email:focus-visible,
+#copy:focus-visible {
+  outline-color: var(--ink);
+}
+.socials {
+  margin-top: 6px;
+}
+.socials .btn {
+  gap: 8px;
+}
+#email {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 36px;
   user-select: all;
   overflow-wrap: anywhere;
 }
