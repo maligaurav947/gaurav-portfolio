@@ -33,6 +33,7 @@ export default function useScroll() {
         scale +
         ')'
       const vars = stage.style
+      vars.setProperty('--story', reduced.matches ? 0 : clamp((t - 0.17) * 2))
       vars.setProperty('--fade', 1 - clamp(t * 2.7))
       vars.setProperty('--end', clamp((t - 0.68) * 4))
       vars.setProperty('--show', clamp((t - 0.08) * 3))

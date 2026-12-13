@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Hero from './Hero'
 import Work from './Work'
 import useScroll from './useScroll'
-import { stats, email, linkedin, resume } from './portfolio'
+import { stats, email, linkedin } from './portfolio'
 import './App.css'
 
 function Navigation() {
@@ -128,18 +128,22 @@ function Stat({ label, value, unit }) {
 function About() {
   return (
     <section className="wrap" id="about">
-      <small>01 / About me</small>
+      <small>01 / Shirpur · 2022</small>
       <h2>
-        I build apps for
+        My first audience
         <br />
-        <em>everyday moments.</em>
+        <em>was a classroom.</em>
       </h2>
       <p>
-        I turn ideas into seamless mobile experiences. I build fast, intuitive
-        interfaces for Android and iOS. I design the flow, write the code and
-        test on real devices, right down to how a button feels under your thumb.
+        I’m Gaurav Bhausaheb Mali. At MKCL, I taught JavaScript, CSS and
+        responsive design to more than 50 students at a time. We learned by
+        building things together.
       </p>
-      <small>Sample statistics</small>
+      <p>
+        In 2023, I finished my computer engineering degree and started building
+        accessible React interfaces at PHEONTECH. By April, I was working on two
+        live React Native apps at Paramatrix in Navi Mumbai.
+      </p>
       <div className="cards">
         {stats.map(([value, unit, label]) => (
           <Stat key={label} value={value} unit={unit} label={label} />
@@ -154,9 +158,9 @@ function Skills() {
       <div className="strip">
         {[0, 1].map((i) => (
           <span key={i} aria-hidden={i === 1}>
-            Flutter <em>SwiftUI</em> Kotlin <em>Firebase</em> Dart{' '}
-            <em>Figma</em> Git <em>Compose</em> Android <em>Swift</em> iOS{' '}
-            <em>REST APIs</em> SQLite <em>Clean Architecture</em>{' '}
+            React Native <em>TypeScript</em> Angular <em>React</em> Redux
+            Toolkit <em>RTK Query</em> JavaScript <em>.NET</em> SQL{' '}
+            <em>REST APIs</em> Git <em>Postman</em>{' '}
           </span>
         ))}
       </div>
@@ -166,33 +170,37 @@ function Skills() {
 function Process() {
   return (
     <section className="wrap" id="process">
-      <small>03 / Process</small>
+      <small>03 / Process · Paramatrix</small>
       <h2>
-        How I work<em>.</em>
+        What teaching
+        <br />
+        <em>left me with.</em>
       </h2>
       <div className="cards">
         <div>
           <i>01</i>
-          <h3>Design</h3>
+          <h3>Explain</h3>
           <p>
-            I map the shortest path to the user’s goal and test a tap-through
-            prototype.
+            When I led four developers, I worked through requirements with
+            management and broke the work into tasks each person could own.
           </p>
         </div>
         <div>
           <i>02</i>
           <h3>Build</h3>
           <p>
-            I build one complete flow at a time, including loading, empty and
-            offline states.
+            I built mobile navigation for the CSC Investment Portal and Angular
+            features for ConvX. Across projects, I used RTK Query caching and
+            pagination to avoid repeat requests.
           </p>
         </div>
         <div>
           <i>03</i>
-          <h3>Ship</h3>
+          <h3>Review</h3>
           <p>
-            I test on real phones, prepare store listings and monitor crashes
-            after release.
+            I used to guide students through their projects. At Paramatrix, I
+            review code, track delivery and help the team see how the pieces fit
+            together.
           </p>
         </div>
       </div>
@@ -211,11 +219,11 @@ function Contact() {
   }
   return (
     <section className="wrap" id="contact">
-      <small>04 / Contact · ● Ask about availability</small>
+      <small>04 / Mumbai region · India</small>
       <h2>
-        Let’s build
+        What’s your
         <br />
-        something great<em>.</em>
+        <em>story?</em>
       </h2>
       <div className="actions">
         <a id="email" className="btn" href={'mailto:' + email}>
@@ -225,11 +233,10 @@ function Contact() {
           Copy email
         </button>
       </div>
-      <output>{feedback}</output>
+      <output>{feedback || email}</output>
       <div className="actions">
         <a href="https://github.com/maligaurav947">GitHub →</a>
         {linkedin && <a href={linkedin}>LinkedIn →</a>}
-        {resume && <a href={resume}>Résumé →</a>}
       </div>
     </section>
   )

@@ -415,11 +415,11 @@ mark {
   color: #11572c;
   font-weight: 700;
 }
-/* Shopping, fitness and chat previews */
+/* Illustrated project screens */
 .screen {
   position: absolute;
   inset: 0;
-  padding: 60px 16px 20px;
+  padding: 48px 16px 20px;
   opacity: 0;
   transition: opacity 0.45s;
   background: #f8f8f4;
@@ -429,83 +429,6 @@ mark {
   letter-spacing: -1px;
   display: block;
   margin-bottom: 18px;
-}
-.product {
-  height: 225px;
-  background: #d4dbff;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  margin: 17px 0;
-}
-.bag {
-  width: 128px;
-  height: 110px;
-  transform: rotate(-10deg);
-  background: linear-gradient(80deg, #1923be, #495cff, #2837cb);
-  border-radius: 8px 8px 18px 18px;
-  box-shadow: 0 17px 15px -10px #11164b80;
-  color: white;
-  text-align: center;
-  font-size: 45px;
-  line-height: 110px;
-  margin-top: 28px;
-}
-.bag:before {
-  content: '';
-  position: absolute;
-  border: 9px solid #1925b2;
-  border-bottom: 0;
-  left: 29px;
-  top: -47px;
-  width: 52px;
-  height: 50px;
-  border-radius: 40px 40px 0 0;
-}
-.buy,
-.bubble {
-  background: #141c19;
-  color: white;
-  padding: 15px;
-  border-radius: 18px;
-  margin-top: 20px;
-  text-align: center;
-}
-.ring {
-  margin: 30px auto;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 180px;
-  height: 180px;
-  background:
-    radial-gradient(circle, #17231d 56%, transparent 57%),
-    conic-gradient(#cdf564 82%, #37443d 0);
-  font-size: 34px;
-}
-.bars {
-  height: 110px;
-  display: flex;
-  gap: 10px;
-  align-items: end;
-  margin: 20px 0;
-}
-.bars i {
-  background: #cdf564;
-  width: 24px;
-  border-radius: 7px;
-}
-.bubble {
-  text-align: left;
-  background: #e1e6ee;
-  color: #162132;
-  width: 83%;
-  line-height: 1.4;
-}
-.bubble:nth-of-type(even) {
-  margin-left: auto;
-  background: #2f4bff;
-  color: white;
 }
 /* Skills and contact */
 .skills {
@@ -618,7 +541,7 @@ footer {
     height: 100svh;
   }
   article {
-    min-height: 78svh;
+    min-height: 100svh;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -659,7 +582,7 @@ footer {
 nav a,
 .actions a,
 footer a,
-article a {
+.notes {
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -671,7 +594,7 @@ article a {
 footer {
   flex-wrap: wrap;
 }
-article a {
+.notes {
   color: var(--blue);
 }
 dialog {
@@ -685,27 +608,153 @@ dialog {
 dialog::backdrop {
   background: #0e151199;
 }
-.face {
-  display: inline-grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  margin-right: -6px;
-  border-radius: 50%;
-  background: #cdf564;
-  border: 2px solid white;
-}
-.face + .face {
-  background: #aaaaff;
-  margin-right: 8px;
-}
-.screen .buy {
-  margin-top: 10px;
-}
 #contact h2 {
   font-size: min(14vw, 132px);
 }
-.preview-row {
+/* As the phone settles, notifications tell the story. */
+.identity {
+  font-size: 12px;
+}
+.icons {
+  opacity: clamp(0, 1 - var(--story) * 6, 1);
+}
+.memories {
+  position: absolute;
+  inset: 238px 15px auto;
+  display: grid;
+  gap: 8px;
+}
+.memories > div {
+  --reveal: clamp(0, var(--story) * 4 - var(--step) * 1.25 - 0.45, 1);
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 22px));
   display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 9px;
+  background: #f5f7ffff;
+  color: #16204a;
+  border-radius: 17px;
+  font:
+    11px/1.55 Arial,
+    sans-serif;
+}
+.memories time {
+  background: #203ae7;
+  color: white;
+  padding: 11px 6px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.memories > div:last-child time {
+  background: var(--lime);
+  color: #132018;
+}
+.notes {
+  padding: 0;
+}
+.sceneNav,
+.sampleRow,
+.swatches,
+.plot {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+}
+.sceneNav {
+  margin-bottom: 14px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.lesson,
+.sampleAction,
+.sampleRow,
+.swatches {
+  padding: 14px;
+  border-radius: 16px;
+  margin-bottom: 9px;
+}
+.lesson,
+.sampleAction {
+  color: white;
+  background: #3046ed;
+}
+.screen h4 {
+  font: 800 19px var(--head);
+  margin: 12px 0;
+  letter-spacing: -0.5px;
+}
+.book {
+  background: var(--lime);
+  color: #192016;
+  padding: 18px 4px 3px;
+  text-align: right;
+  border-radius: 7px;
+  width: 42px;
+  transform: rotate(-8deg);
+  margin: 0 0 12px 5px;
+  font-size: 18px;
+}
+.lesson progress {
+  display: block;
+  accent-color: var(--lime);
+  width: 100%;
+  margin-bottom: 6px;
+  height: 9px;
+}
+.sampleRow {
+  background: #fff;
+  border: 1px solid #18231319;
+}
+.sampleRow span {
+  color: #11613c;
+}
+.sampleAction {
+  text-align: center;
+}
+.pending {
+  background: #e4e7ff;
+  color: #2038c6;
+}
+.scene1 {
+  background: #ebe8fa;
+  color: #26223c;
+}
+.scene1 b {
+  font-size: 26px;
+}
+.swatches {
+  background: white;
+}
+.swatches i {
+  width: 45px;
+  height: 50px;
+  border-radius: 10px;
+}
+.scene2 .lesson {
+  background: #15291f;
+  color: white;
+}
+.plot {
+  height: 94px;
+  align-items: end;
+  gap: 8px;
+  margin: 15px 0 8px;
+}
+.plot i {
+  background: var(--lime);
+  border-radius: 5px;
+  flex: 1;
+}
+.plot i:last-child {
+  background: #91a0ff;
+}
+#contact output {
+  overflow-wrap: anywhere;
+}
+.sampleRow {
+  padding: 10px 12px;
+}
+.scene0 .lesson {
+  padding: 11px 14px;
 }

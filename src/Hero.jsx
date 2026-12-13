@@ -1,19 +1,14 @@
 const tiles = [
   [
-    'Forma',
+    'DROANA',
     '#fff',
-    <>
-      <path fill="#3548ff" d="M5 11h26l2 21H3z" />
-      <path
-        d="M12 16V9a6 6 0 0 1 12 0v7"
-        stroke="#3548ff"
-        fill="none"
-        strokeWidth="3"
-      />
-    </>,
+    <path
+      fill="#3548ff"
+      d="M1 13 18 5l17 8-17 8zM7 19l11 5 11-5v8q-11 8-22 0z"
+    />,
   ],
   [
-    'Stride',
+    'CRISP',
     '#cdf564',
     <>
       <path
@@ -26,7 +21,7 @@ const tiles = [
     </>,
   ],
   [
-    'Relay',
+    'Team',
     '#ff825d',
     <>
       <path fill="white" d="M18 4a15 13 0 1 1-6 25l-9 4 3-9A15 13 0 0 1 18 4" />
@@ -39,7 +34,7 @@ const tiles = [
     </>,
   ],
   [
-    'Lens',
+    'UI Kit',
     '#171828',
     <>
       <g fill="#aa9dff">
@@ -187,13 +182,29 @@ export default function Hero() {
                 <br />
                 Mali<span className="star">✳</span>
               </b>
-              Mobile Application Developer
+              Software Engineer · Web & Mobile
             </div>
             <div className="icons">
               {tiles.slice(0, 6).map((tile) => (
                 <div key={tile[0]}>
                   <Icon tile={tile} />
                   {tile[0]}
+                </div>
+              ))}
+            </div>
+            <div className="memories">
+              {[
+                ['2022', 'Shirpur', 'I taught JavaScript.'],
+                ['2023', 'Navi Mumbai', 'I worked on two live apps.'],
+                ['2026', 'CRISP', 'I build reporting tools.'],
+              ].map(([year, place, line], i) => (
+                <div key={year} style={{ '--step': i }}>
+                  <time>{year}</time>
+                  <span>
+                    {place}
+                    <br />
+                    <b>{line}</b>
+                  </span>
                 </div>
               ))}
             </div>
@@ -205,9 +216,9 @@ export default function Hero() {
           </div>
         </div>
         <h1>
-          Gaurav Mali<span>Mobile Application Developer</span>
+          Gaurav Mali<span>Software Engineer · Web & Mobile</span>
         </h1>
-        <div className="hint">Scroll down to see my work ↓</div>
+        <div className="hint">Scroll through my story ↓</div>
       </div>
     </section>
   )

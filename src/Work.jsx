@@ -3,7 +3,7 @@ import { Status } from './Hero'
 import { projects } from './portfolio'
 function Project({ project, active }) {
   const dialog = useRef(null)
-  const { category, name, description, tech, result, notes, url } = project
+  const { category, name, description, tech, result, notes } = project
   return (
     <article className={active ? 'active' : ''}>
       <small>{category}</small>
@@ -15,17 +15,9 @@ function Project({ project, active }) {
         ))}
       </div>
       <mark>{result}</mark>
-      <a
-        href={url || '#' + name}
-        onClick={(e) => {
-          if (!url) {
-            e.preventDefault()
-            dialog.current.showModal()
-          }
-        }}
-      >
-        {url ? 'View project' : 'Project notes'} →
-      </a>
+      <button className="notes" onClick={() => dialog.current.showModal()}>
+        Project notes →
+      </button>
       <dialog ref={dialog} aria-label={name + ' project notes'}>
         <h3>{name}</h3>
         <p>{notes}</p>
@@ -36,84 +28,88 @@ function Project({ project, active }) {
     </article>
   )
 }
+// Concept screens based on the work, with illustrative interface data.
+const previews = [
+  <>
+    <div className="lesson">
+      <div className="book">JS</div>Classroom session<h4>JavaScript basics</h4>
+      <progress max="4" value="3" />3 of 4 sections complete
+    </div>
+    <h4>Assessment</h4>
+    {['Variables', 'Functions', 'Arrays'].map((label) => (
+      <div className="sampleRow" key={label}>
+        {label}
+        <span>✓</span>
+      </div>
+    ))}
+    <div className="sampleAction">Continue session →</div>
+  </>,
+  <>
+    <div className="swatches">
+      {['#334aff', '#cdf564', '#ffa67f', '#cabbff'].map((color) => (
+        <i key={color} style={{ background: color }} />
+      ))}
+    </div>
+    <h4>Buttons</h4>
+    <div className="sampleAction">Save changes</div>
+    <div className="sampleAction pending">Saving…</div>
+    <h4>Notifications</h4>
+    <div className="sampleRow">
+      ✓ Changes saved <span>×</span>
+    </div>
+    <div className="sampleRow">
+      Review your details <span>→</span>
+    </div>
+  </>,
+  <>
+    <div className="lesson">
+      Operations overview<h4>Weekly reports</h4>
+      <div className="plot">
+        {[29, 56, 47, 72, 62, 90, 100].map((n) => (
+          <i key={n} style={{ height: n + '%' }} />
+        ))}
+      </div>
+      <div className="sceneNav">
+        {[...'MTWTFSS'].map((day, i) => (
+          <span key={i}>{day}</span>
+        ))}
+      </div>
+    </div>
+    <h4>Data sources</h4>
+    {['Operations', 'Accounts', 'Reporting'].map((label) => (
+      <div key={label} className="sampleRow">
+        {label}
+        <span>● Synced</span>
+      </div>
+    ))}
+  </>,
+]
 export default function Work({ active }) {
   return (
     <section className="wrap" id="work">
-      <small>02 / Work · Sample projects</small>
+      <small>02 / Paramatrix · Illustrated previews</small>
       <h2>
-        Selected apps<em>.</em>
+        What I built next<em>.</em>
       </h2>
       <div className="story">
         <div className="pin" aria-hidden="true">
-          <div
-            className="phone"
-            style={{ color: active === 1 ? 'white' : '#101619' }}
-          >
+          <div className="phone">
             <div className="glass">
               <Status />
-              <div className={active === 0 ? 'screen active' : 'screen'}>
-                <b>{projects[0].name}.</b>
-                <div className="preview-row">
-                  New arrivals<span>Bag (1)</span>
-                </div>
-                <div className="product">
-                  <div className="bag">✳</div>
-                </div>
-                <b>Studio tote</b>
-                <div className="preview-row">
-                  Ocean blue<span>$48</span>
-                </div>
-                <br />
-                <br />
-                <div className="preview-row">
-                  In bag · 1 item<span>$48</span>
-                </div>
-                <div className="buy">Checkout →</div>
-              </div>
-              <div
-                className={active === 1 ? 'screen active' : 'screen'}
-                style={{ background: '#17231d', color: 'white' }}
-              >
-                <b>{projects[1].name}</b>Today · 362 kcal
-                <div className="ring">82%</div>
-                8,200 of 10,000 steps
-                <div className="bars">
-                  {[38, 65, 42, 96, 73, 54, 82].map((n, i) => (
-                    <i key={i} style={{ height: n + '%' }} />
-                  ))}
-                </div>
-                <div className="preview-row">
-                  {[...'MTWTFSS'].map((day, i) => (
-                    <span key={i}>{day}</span>
-                  ))}
-                </div>
-              </div>
-              <div className={active === 2 ? 'screen active' : 'screen'}>
-                <b>{projects[2].name}</b>
-                <span className="face">AK</span>
-                <span className="face">GM</span> Design crew{' '}
-                <span style={{ color: 'green' }}>●</span>
-                <div className="bubble">
-                  How’s the new checkout coming along?
-                </div>
-                <div className="bubble">Ready to try! I cut out two steps.</div>
-                <div className="bubble">
-                  Just tested it. Love the quick pay option.
-                </div>
-                <div className="bubble">Shipping it today ✨</div>
+              {projects.map(({ name }, i) => (
                 <div
-                  style={{
-                    background: '#eee',
-                    padding: 11,
-                    borderRadius: 20,
-                    marginTop: 12,
-                  }}
+                  key={name}
+                  className={
+                    'screen scene' + i + (active === i ? ' active' : '')
+                  }
                 >
-                  <div className="preview-row">
-                    ＋ Message…<span>↑</span>
+                  <div className="sceneNav">
+                    ● 0{i + 1} / 03 <span>•••</span>
                   </div>
+                  <b>{name}</b>
+                  {previews[i]}
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
